@@ -33,7 +33,7 @@
         "laravel-lang/locale-list": "self.version",
         "laravel-lang/locale-names": "self.version"
     },
-    "minimum-stability": "stable",
+    "minimum-stability": "dev",
     "prefer-stable": true,
     "autoload": {
         "psr-4": {
@@ -54,7 +54,7 @@
     },
     "extra": {
         "branch-alias": {
-            "dev-main": "20.0.x-dev"
+            "dev-main": "20.999"
         }
     }
 }
