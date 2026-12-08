@@ -15,7 +15,6 @@ use LaravelLang\LocaleNames\LocaleNames;
 use function app;
 use function in_array;
 use function is_string;
-use function lang_path;
 use function pathinfo;
 
 class MainService
@@ -47,8 +46,8 @@ class MainService
     {
         $protects = $this->protects($aliased);
 
-        $items  = $this->filesystem->glob(lang_path('*'));
-        $vendor = $this->filesystem->glob(lang_path('vendor/*/*.json'));
+        $items  = $this->filesystem->globIn($this->filesystem->langPath(), '*');
+        $vendor = $this->filesystem->globIn($this->filesystem->langPath('vendor'), '*/*.json');
 
         return (new Collection($items))
             ->merge($vendor)
